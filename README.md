@@ -9,7 +9,7 @@ A collection of different scripts for modding Locoland. All scripts require pyth
 
 **Description:** That script is designed to cleanup unused fields in the mod object json files, it is very useful if you are migrating big mod from `.tsv` to `.json` with internal tools.
 
-**Usage:** `python mod_cleanup.py path/to/mod/objects/folder`
+**Usage:** `python scripts/mod_objects_cleanup.py path/to/mod/objects/folder`
 
 
 ## Vid Roundtrip
@@ -18,7 +18,7 @@ A collection of different scripts for modding Locoland. All scripts require pyth
 
 **Description:** This is a script that allows you to edit already existing `.vid` files by decoding and encoding them (For example if you want to change the color, upscale image or do other graphical operations). It will transform `.vid` file into a two images - `file_name_color.png` and `file_name_height.png` that represents its data, and additionally it will create a `file_name.ini` file that stores all technical information for the encoding. Script can operate with normal sprites and with map terrain tiles. Original data is cropped to save space (configurable)
 
-**Usage:** `python vid_roundtrip.py --mode {decode,encode} --vid VID --prefix PREFIX [--crop-padding CROP_PADDING]`
+**Usage:** `python scripts/vid_roundtrip.py --mode {decode,encode} --vid VID --prefix PREFIX [--crop-padding CROP_PADDING]`
 
 **Arguments:**
 - `--mode` (string, mandatory), can be `decode` or `encode`, first mode will unpack `.vid` data and the second one will pack it back into `.vid`.
@@ -35,7 +35,7 @@ A collection of different scripts for modding Locoland. All scripts require pyth
 
 **Dependencies:** `python -m pip install numpy Pillow opencv-python scipy scikit-image`
 
-**Usage:** `python guided_height_upscale.py N height diffuse --seed-correction`
+**Usage:** `python scripts/guided_height_upscale.py N height diffuse --seed-correction`
 
 **Arguments:**
 - `N` (integer, mandatory), the upscaling coefficient, input will be upscaled as `width x N` and `height x N`.
@@ -50,7 +50,7 @@ A collection of different scripts for modding Locoland. All scripts require pyth
 
 **Description:** Simple utility to generate light `.vid` files. It accepts `.ini` file as an input and will produce a list of `.vid` files based on it.
 
-**Usage:** `python vid_lightgen.py lights.ini --output ./`
+**Usage:** `python scripts/vid_lightgen.py lights.ini --output ./`
 
 **Example of INI file:**
 ```ini

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 if len(sys.argv) != 2:
-    print("Usage: python mod_cleanup.py path/to/mod/objects/folder")
+    print("Usage: python mod_objects_cleanup.py path/to/mod/objects/folder")
     sys.exit(1)
 
 path = Path(sys.argv[1])
