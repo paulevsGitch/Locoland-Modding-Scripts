@@ -23,3 +23,19 @@ A collection of different scripts for modding Locoland. All scripts require pyth
 - `--prefix` (string, mandatory), a prefix for files to be saved, for example `/path/to/file` will result with data generated like `/path/to/file_color.png`, `/path/to/file_height.png`, etc.
 - `--vid` (string, mandatory), a vid file path that will be decoded or encoded.
 - `crop-padding` (integer, optional, default is 1), a small padding around cropped frame with transparent/black pixels that visually separates frames of the same `.vid` and allows to add some additional pixels if you need to.
+
+## Guided Height Upscale
+
+**Description:** That script was designed to work with height maps and color maps (made with ⁠Vid Roundtrip or any other tool) to upscale the original z-buffer (height map) using a color map as a guide.
+
+**Dependencies:** `python -m pip install numpy Pillow opencv-python scipy scikit-image`
+
+**Script:** `guided_height_upscale.py`
+
+**Usage:** `python guided_height_upscale.py N height diffuse --seed-correction`
+
+**Arguments:**
+- `N` (integer, mandatory), the upscaling coefficient, input will be upscaled as `width x N` and `height x N`.
+- `height` (string, mandatory), path to png file of height map (z-buffer texture), 8/16 bit grayscale png.
+- `diffuse` (string, mandatory), path to png file of diffuse map, ARGB.
+- `--seed-correction` (itself, optional), if added the result will be force corrected using original grid values. Can improve result, or do the opposite.
